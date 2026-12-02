@@ -7,6 +7,15 @@ INTERNAL_IPS = ["127.0.0.1", "::1"]
 if not TESTING:
     INSTALLED_APPS += ["debug_toolbar", "silk"]
 
+    REST_FRAMEWORK.update(
+        TEST_REQUEST_DEFAULT_FORMAT="json",
+        TEST_REQUEST_RENDERER_CLASSES=[
+            "rest_framework.renderers.MultiPartRenderer",
+            "rest_framework.renderers.JSONRenderer",
+            "rest_framework.renderers.TemplateHTMLRenderer",
+        ],
+    )
+
     MIDDLEWARE += [
         "debug_toolbar.middleware.DebugToolbarMiddleware",
         "silk.middleware.SilkyMiddleware",

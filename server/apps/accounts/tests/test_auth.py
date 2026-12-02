@@ -1,8 +1,9 @@
+from email.utils import parseaddr
+
 import pytest
+from django.conf import settings
 from django.contrib.auth import authenticate
 from django.core.cache import cache
-from django.conf import settings
-from email.utils import parseaddr
 
 pytestmark = pytest.mark.django_db
 
@@ -29,7 +30,5 @@ class TestSettingsBackend:
         assert user is None
 
     def test_authenticate_wrong_password(self):
-        user = authenticate(
-            request=None, username=ADMINS[0], password="wrong_password"
-        )
+        user = authenticate(request=None, username=ADMINS[0], password="wrong_password")
         assert user is None
