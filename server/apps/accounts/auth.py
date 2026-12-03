@@ -53,7 +53,9 @@ class SettingsBackend(BaseBackend):
                     extra={
                         "user_id": user.id,
                         "ip_address": ip,
-                        "user_agent": request.META.get("HTTP_USER_AGENT") if request else "",
+                        "user_agent": request.META.get("HTTP_USER_AGENT")
+                        if request
+                        else "",
                     },
                 )
             return user
@@ -82,4 +84,4 @@ class SettingsBackend(BaseBackend):
         return user
 
     def has_perm(self, user_obj, perm, obj=None):
-        return user_obj.email.lower() in ADMINS
+        return user_obj.get_username() in ADMINS
