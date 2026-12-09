@@ -1,9 +1,31 @@
+from core.fields import UUIDExtractTimestamp, UUIDv7
+from core.managers import Manager
 from django.db import models
 from django.utils.text import slugify
 from django.utils.translation import gettext_lazy as _
 
 
-class Base(models.Model):
+class PrimaryKey(models.Model):
+    id = models.UUIDField(db_default=UUIDv7(), primary_key=True)
+
+    class Meta:
+        abstract = True
+
+
+class TimeStamp(models.Model):
+    date_created = models.GeneratedField(
+        expression=UUIDExtractTimestamp("id"),
+        output_field=models.DateTimeField(),
+        db_persist=True,
+        verbose_name=_("date created"),
+    )
+    date_updated = models.DateTimeField(_("date updated"), auto_now=True)
+
+    class Meta:
+        abstract = True
+
+
+class Base(PrimaryKey, TimeStamp):
     fields = ("name", "title", "subject")
     slug = models.SlugField(
         _("slug"),
@@ -17,6 +39,8 @@ class Base(models.Model):
         db_index=True,
         help_text=_("Uncheck to hide this entity from the site without deleting it."),
     )
+
+    objects = Manager()
 
     class Meta:
         abstract = True

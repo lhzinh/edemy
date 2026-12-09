@@ -11,4 +11,4 @@ class CategorySerializer(serializers.ModelSerializer):
 class CourseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Course
-        fields = ["slug", "title", "description", "price"]
+        fields = ["slug", "title", "description", "price", "date_created"]

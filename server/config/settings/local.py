@@ -26,3 +26,6 @@ if not TESTING:
     SILKY_AUTHENTICATION = SILKY_AUTHORISATION = SILKY_META = True
     SILKY_MAX_REQUEST_BODY_SIZE = -1  # Silk takes anything <0 as no limit
     SILKY_MAX_RESPONSE_BODY_SIZE = 1024  # If response body>1024kb, ignore
+
+
+CORS_ALLOW_ALL_ORIGINS = True

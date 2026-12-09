@@ -20,6 +20,7 @@ class Command(BaseCommand):
         # Create courses
         courses = [
             Course(
+                # pyrefly: ignore[bad-specialization]
                 slug=slugify(course["title"], allow_unicode=True),
                 title=course["title"],
                 category=course["category"],
