@@ -1,0 +1,16 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block content_title %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<canvas id="myChart" data-url="{% url 'admin:line_chart_json' %}" width="500" height="400"></canvas>
+
+{% endblock %}
+
+{% block extrajs %}
+  {{ block.super }}
+  <script type="text/javascript" src="{% static 'js/Chart.min.js' %}"></script>
+  <script src="{% static "js/statistics.js" %}"></script> 
+{% endblock %}
