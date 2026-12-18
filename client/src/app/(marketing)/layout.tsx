@@ -1,12 +1,13 @@
+import Footer from '@/components/shared/footer';
 import Header from '@/components/shared/header';
-// import Footer from '@/components/shared/footer';
 
+/** Shared layout shell for public marketing pages. */
 export default function MarketingLayout({ children }: LayoutProps<'/'>) {
   return (
-    <>
+    <div className="flex min-h-screen flex-col">
       <Header />
-      <main>{children}</main>
-      {/* <Footer /> */}
-    </>
+      <main className="flex-1">{children}</main>
+      <Footer />
+    </div>
   );
 }

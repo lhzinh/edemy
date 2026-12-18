@@ -1,21 +1,41 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import {
+  JetBrains_Mono,
+  Pixelify_Sans,
+  Plus_Jakarta_Sans,
+  Silkscreen,
+} from 'next/font/google';
 import '@/styles/globals.css';
 import { ThemeProvider } from '@/components/providers/theme-provider';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: '--font-plus-jakarta',
   subsets: ['latin'],
 });
 
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
+const pixelifySans = Pixelify_Sans({
+  variable: '--font-pixelify',
+  subsets: ['latin'],
+});
+
+const silkscreen = Silkscreen({
+  variable: '--font-silkscreen',
+  weight: ['400', '700'],
+  subsets: ['latin'],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: '--font-jetbrains-mono',
   subsets: ['latin'],
 });
 
 export const metadata: Metadata = {
-  title: '',
-  description: '',
+  title: {
+    default: 'Edemy — Interactive AI & Gameplay Learning Platform',
+    template: '%s | Edemy',
+  },
+  description:
+    'Master software engineering, AI, and digital skills through playable lessons, instant XP feedback, and verified certificates.',
 };
 
 export default function RootLayout({
@@ -26,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${pixelifySans.variable} ${silkscreen.variable} ${jetbrainsMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col" suppressHydrationWarning>

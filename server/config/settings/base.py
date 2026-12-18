@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import dj_database_url
+from corsheaders.defaults import default_headers
 from dotenv import load_dotenv
 from jazzmin.settings import Settings
 
@@ -128,6 +129,8 @@ DATABASES = {
 }
 
 AUTH_USER_MODEL = "accounts.User"
+
+CORS_ALLOW_HEADERS = (*default_headers, "x-learner-key")
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators

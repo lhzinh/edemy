@@ -1,9 +1,4 @@
-import Link from 'next/link';
-import {
-  CircleAlertIcon,
-  CircleCheckIcon,
-  CircleDashedIcon,
-} from 'lucide-react';
+import { MobileMenu } from '@/components/shared/mobile-menu';
 import {
   ListItem,
   NavigationMenu,
@@ -15,96 +10,79 @@ import {
   navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetDescription,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
-import { MenuIcon } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Category, Course, getCategories, getCourses } from '@/lib/data';
+  type Category,
+  type Course,
+  formatCoursePrice,
+  getCategories,
+  getCourses,
+} from '@/lib/data';
+import Link from 'next/link';
 
+/** Desktop navigation bar populated with live course and category previews. */
 async function Menu() {
   const [categories, courses] = await Promise.all([
     getCategories(),
-    getCourses({
-      latest: 4,
-    }),
+    getCourses({ limit: 6 }),
   ]);
   const { results } = courses;
 
   return (
-    <NavigationMenu className="hidden backdrop-blur md:flex">
-      <NavigationMenuList className={'gap-2 lg:gap-6'}>
-        <NavigationMenuItem className="hidden md:flex">
+    <NavigationMenu className="hidden md:flex">
+      <NavigationMenuList className="gap-2 lg:gap-4">
+        <NavigationMenuItem>
           <NavigationMenuTrigger>Courses</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-100 gap-2 md:w-125 md:grid-cols-2 lg:w-150">
-              {results.map((course: Course) => (
-                <ListItem
-                  key={course.slug}
-                  title={course.title}
-                  href={`/courses/${course.slug}`}
-                >
-                  {course.description}
+            <ul className="grid w-96 gap-2 p-2 md:w-120 md:grid-cols-2 lg:w-xl">
+              {results.length === 0 ? (
+                <ListItem title="Explore Course Catalog" href="/courses">
+                  Browse interactive courses across software, data, and AI.
                 </ListItem>
-              ))}
+              ) : (
+                results.map((course: Course) => (
+                  <ListItem
+                    key={course.slug}
+                    title={course.title}
+                    href={`/courses/${course.slug}`}
+                  >
+                    {course.description ||
+                      `Interactive lessons (${formatCoursePrice(course.price)})`}
+                  </ListItem>
+                ))
+              )}
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
+
         <NavigationMenuItem>
           <NavigationMenuTrigger>Categories</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="w-96">
-              {categories.map((category: Category) => (
-                <ListItem
-                  key={category.slug}
-                  href={`/courses/?category=${category.slug}`}
-                  title={category.name}
-                >
-                  Re-usable components built with Tailwind CSS.
+            <ul className="grid w-80 gap-1 p-2">
+              {categories.length === 0 ? (
+                <ListItem title="All Learning Tracks" href="/courses">
+                  Discover guided learning paths tailored to your goals.
                 </ListItem>
-              ))}
+              ) : (
+                categories.map((category: Category) => (
+                  <ListItem
+                    key={category.slug}
+                    href={`/courses?category=${category.slug}`}
+                    title={category.name}
+                  >
+                    Explore courses and playable challenges in {category.name}.
+                  </ListItem>
+                ))
+              )}
             </ul>
           </NavigationMenuContent>
         </NavigationMenuItem>
+
         <NavigationMenuItem>
-          <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
-          <NavigationMenuContent>
-            <ul className="grid w-50">
-              <li>
-                <NavigationMenuLink
-                  render={
-                    <Link href="#" className="flex-row items-center gap-2">
-                      <CircleAlertIcon />
-                      Backlog
-                    </Link>
-                  }
-                />
-                <NavigationMenuLink
-                  render={
-                    <Link href="#" className="flex-row items-center gap-2">
-                      <CircleDashedIcon />
-                      To Do
-                    </Link>
-                  }
-                />
-                <NavigationMenuLink
-                  render={
-                    <Link href="#" className="flex-row items-center gap-2">
-                      <CircleCheckIcon />
-                      Done
-                    </Link>
-                  }
-                />
-              </li>
-            </ul>
-          </NavigationMenuContent>
+          <NavigationMenuLink
+            className={navigationMenuTriggerStyle()}
+            render={<Link href="/guides">Guides</Link>}
+          />
         </NavigationMenuItem>
+
         <NavigationMenuItem>
           <NavigationMenuLink
             className={navigationMenuTriggerStyle()}
@@ -113,32 +91,6 @@ async function Menu() {
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
-  );
-}
-
-function MobileMenu() {
-  return (
-    <Sheet>
-      <SheetTrigger
-        render={
-          <Button variant="ghost" size="icon" className={'md:hidden'}>
-            <MenuIcon />
-          </Button>
-        }
-      />
-      <SheetContent>
-        <SheetHeader>
-          <SheetTitle>Edit profile</SheetTitle>
-          <SheetDescription>
-            Make changes to your profile here. Click save when you&apos;re done.
-          </SheetDescription>
-        </SheetHeader>
-        <SheetFooter>
-          <Button type="submit">Save changes</Button>
-          <SheetClose render={<Button variant="outline">Close</Button>} />
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
   );
 }
 

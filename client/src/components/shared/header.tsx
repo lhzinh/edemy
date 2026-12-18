@@ -1,20 +1,34 @@
-import Link from 'next/link';
 import { Menu, MobileMenu } from '@/components/shared/menu';
-import { Button } from '@/components/ui/button';
+import ThemeToggle from '@/components/shared/theme-toggle';
+import { buttonVariants } from '@/components/ui/button';
+import { ArrowRightIcon } from 'lucide-react';
+import Link from 'next/link';
+import { Suspense } from 'react';
+import Logo from '@/components/shared/logo';
 
 const Header = () => {
   return (
-    <header className="bg-background/80 sticky top-0 z-50 w-full shadow-sm backdrop-blur">
-      <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3 md:grid md:grid-cols-[1fr_auto_1fr] md:py-4">
-        <Link href="/" className="justify-self-start">
-          Edemy
-        </Link>
-        <Menu />
-        <div className="flex items-center space-x-4 justify-self-end">
-          <Button
-            variant="ghost"
-            render={<Link href="/sign-in">Sign in</Link>}
-          />
+    <header className="bg-background/85 border-border sticky top-0 z-50 w-full border-b backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:py-3.5 lg:px-8">
+        <Logo/>
+
+        <Suspense fallback={<div className="hidden h-9 md:block" />}>
+          <Menu />
+        </Suspense>
+
+        <div className="flex items-center gap-2 justify-self-end">
+          <ThemeToggle />
+          <Link
+            href="/courses"
+            className={buttonVariants({
+              variant: 'default',
+              size: 'sm',
+              className: 'font-pixel hidden text-xs sm:inline-flex',
+            })}
+          >
+            Start learning
+            <ArrowRightIcon data-icon="inline-end" />
+          </Link>
           <MobileMenu />
         </div>
       </div>

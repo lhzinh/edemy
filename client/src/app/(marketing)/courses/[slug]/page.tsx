@@ -18,9 +18,14 @@ export default async function Page({
 
   return (
     <Suspense fallback={<p>Loading...</p>}>
-      <div>
-        <h1>{data.title}</h1>
-      </div>
+      {data ? (
+        <div>
+          <h1>{data.title}</h1>
+          <p>{data.description}</p>
+        </div>
+      ) : (
+        <p>No course</p>
+      )}
     </Suspense>
   );
 }

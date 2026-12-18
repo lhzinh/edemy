@@ -50,6 +50,7 @@ class Course(Base):
     class Meta:
         verbose_name = _("course")
         verbose_name_plural = _("courses")
+        ordering = ["-date_created"]
 
     def __str__(self):
         return self.title
@@ -81,3 +82,49 @@ class Lesson(Base):
 
     def __str__(self):
         return self.subject
+
+
+class Learner(models.Model):
+    """Anonymous player identified by a client-generated key."""
+
+    key = models.UUIDField(_("learner key"), unique=True, db_index=True)
+    xp = models.PositiveIntegerField(_("experience"), default=0)
+
+    class Meta:
+        verbose_name = _("learner")
+        verbose_name_plural = _("learners")
+
+    def __str__(self):
+        return str(self.key)
+
+
+class LessonProgress(models.Model):
+    """Whether a learner has cleared a lesson, and the XP granted for it."""
+
+    learner = models.ForeignKey(
+        Learner,
+        verbose_name=_("learner"),
+        related_name="lesson_progress",
+        on_delete=models.CASCADE,
+    )
+    lesson = models.ForeignKey(
+        "courses.Lesson",
+        verbose_name=_("lesson"),
+        related_name="play_progress",
+        on_delete=models.CASCADE,
+    )
+    cleared = models.BooleanField(_("cleared"), default=False)
+    xp_awarded = models.PositiveIntegerField(_("xp awarded"), default=0)
+
+    class Meta:
+        verbose_name = _("lesson progress")
+        verbose_name_plural = _("lesson progress")
+        constraints = [
+            models.UniqueConstraint(
+                fields=["learner", "lesson"],
+                name="unique_learner_lesson",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.learner_id}:{self.lesson_id}"

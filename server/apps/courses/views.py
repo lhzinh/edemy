@@ -2,10 +2,10 @@ from courses.filters import CourseFilter
 from courses.paginators import StandardResultsSetPagination
 from courses.selectors import CategorySelector, CourseSelector
 from courses.serializers import CategorySerializer, CourseSerializer
-from rest_framework import viewsets
+from rest_framework import mixins, viewsets
 
 
-class CategoryViewSet(viewsets.ModelViewSet):
+class CategoryViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     queryset = CategorySelector().all()
     serializer_class = CategorySerializer
     lookup_field = "slug"

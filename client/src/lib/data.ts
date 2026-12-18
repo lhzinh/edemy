@@ -7,7 +7,7 @@ import {
   type Course,
   type CourseQueryParams,
   type PaginatedResponse,
-} from '@/lib/courses';
+} from '@/types/courses';
 
 export {
   buildCoursesPath,
@@ -18,7 +18,7 @@ export {
   type Course,
   type CourseQueryParams,
   type PaginatedResponse,
-} from '@/lib/courses';
+} from '@/types/courses';
 
 /** Resolve backend API base URL without trailing slash. */
 function getApiBaseUrl(): string {
@@ -36,7 +36,7 @@ async function requestJson<T>(url: string, fetcher: typeof fetch): Promise<T> {
 }
 
 /** Cached server-side JSON fetch using Next.js Cache Components. */
-async function fetchCachedJson<T>(url: string): Promise<T> {
+export async function fetchCachedJson<T>(url: string): Promise<T> {
   'use cache';
   cacheLife('hours');
   return requestJson<T>(url, fetch);

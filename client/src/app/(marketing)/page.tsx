@@ -1,24 +1,24 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
+import {
+  CourseShowcaseLoader,
+  CourseShowcaseSkeleton,
+} from '@/components/shared/course-showcase-loader';
 import Hero from '@/components/shared/hero';
-import { getData } from '@/lib/data';
-import Link from 'next/link';
+import LandingFaq from '@/components/shared/landing-faq';
+import LearnerOutcomes from '@/components/shared/learner-outcomes';
+import LearningLoop from '@/components/shared/learning-loop';
 import { Suspense } from 'react';
 
-export default async function Home() {
-  const { results } = await getData('courses');
 
+export default function Home() {
   return (
     <div>
       <Hero />
-      <Suspense fallback={<p>Loading...</p>}>
-        <ul>
-          {results?.map((course: any) => (
-            <li key={course.slug}>
-              <Link href={`/courses/${course.slug}`}>{course.title}</Link>
-            </li>
-          ))}
-        </ul>
+      <Suspense fallback={<CourseShowcaseSkeleton />}>
+        <CourseShowcaseLoader />
       </Suspense>
+      <LearningLoop />
+      <LearnerOutcomes />
+      <LandingFaq />
     </div>
   );
 }
