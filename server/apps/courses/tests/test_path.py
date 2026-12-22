@@ -1,9 +1,7 @@
 import pytest
-from courses.models import Lesson
+from courses.models import Learner, Lesson, LessonProgress
 from courses.tests.factories import CourseFactory
 from django.urls import reverse
-
-from courses.models import Learner, LessonProgress
 
 pytestmark = pytest.mark.django_db
 

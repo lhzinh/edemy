@@ -3,16 +3,15 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path, re_path
 from django.views.decorators.csrf import csrf_exempt
+from django.views.generic import RedirectView
 from drf_spectacular.views import (
     SpectacularJSONAPIView,
     SpectacularRedocView,
     SpectacularSwaggerView,
 )
-from django.views.generic import RedirectView
 from rest_framework.routers import DefaultRouter, SimpleRouter
 
 from apps.courses.urls import router as courses_router
-
 
 router = DefaultRouter() if settings.DEBUG else SimpleRouter()
 router.registry.extend(courses_router.registry)
